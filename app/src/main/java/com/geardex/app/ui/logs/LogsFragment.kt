@@ -60,19 +60,39 @@ class LogsFragment : Fragment() {
         })
 
         binding.btnAddFuel.setOnClickListener {
-            findNavController().navigate(R.id.action_logs_to_addFuel)
+            val bundle = android.os.Bundle().apply {
+                val currentVehicleId = viewModel.selectedVehicleId.value
+                if (currentVehicleId > 0) putLong("vehicleId", currentVehicleId)
+            }
+            findNavController().navigate(R.id.action_logs_to_addFuel, bundle)
         }
         binding.btnAddService.setOnClickListener {
-            findNavController().navigate(R.id.action_logs_to_addService)
+            val bundle = android.os.Bundle().apply {
+                val currentVehicleId = viewModel.selectedVehicleId.value
+                if (currentVehicleId > 0) putLong("vehicleId", currentVehicleId)
+            }
+            findNavController().navigate(R.id.action_logs_to_addService, bundle)
         }
         binding.fabAddReminder.setOnClickListener {
-            findNavController().navigate(R.id.action_logs_to_addReminder)
+            val bundle = android.os.Bundle().apply {
+                val currentVehicleId = viewModel.selectedVehicleId.value
+                if (currentVehicleId > 0) putLong("vehicleId", currentVehicleId)
+            }
+            findNavController().navigate(R.id.action_logs_to_addReminder, bundle)
         }
         binding.fabAddExpense.setOnClickListener {
-            findNavController().navigate(R.id.action_logs_to_addExpense)
+            val bundle = android.os.Bundle().apply {
+                val currentVehicleId = viewModel.selectedVehicleId.value
+                if (currentVehicleId > 0) putLong("vehicleId", currentVehicleId)
+            }
+            findNavController().navigate(R.id.action_logs_to_addExpense, bundle)
         }
         binding.fabAddTrip.setOnClickListener {
-            findNavController().navigate(R.id.action_logs_to_addTrip)
+            val bundle = android.os.Bundle().apply {
+                val currentVehicleId = viewModel.selectedVehicleId.value
+                if (currentVehicleId > 0) putLong("vehicleId", currentVehicleId)
+            }
+            findNavController().navigate(R.id.action_logs_to_addTrip, bundle)
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -85,7 +105,7 @@ class LogsFragment : Fragment() {
                         binding.spinnerVehicle.setOnItemClickListener { _, _, pos, _ ->
                             if (vehicles.isNotEmpty()) viewModel.selectVehicle(vehicles[pos].id)
                         }
-                        if (vehicles.isNotEmpty()) {
+                        if (vehicles.isNotEmpty() && viewModel.selectedVehicleId.value < 0) {
                             binding.spinnerVehicle.setText(names[0], false)
                             viewModel.selectVehicle(vehicles[0].id)
                         }
@@ -93,8 +113,22 @@ class LogsFragment : Fragment() {
                 }
                 launch { viewModel.fuelLogs.collect { fuelAdapter.submitList(it) } }
                 launch { viewModel.serviceLogs.collect { serviceAdapter.submitList(it) } }
+                launch {
+                    viewModel.selectedVehicleId.collect { vehicleId ->
+                        if (vehicleId > 0) {
+                            notifyChildFragmentsVehicle(vehicleId)
+                        }
+                    }
+                }
             }
         }
+    }
+
+    private fun notifyChildFragmentsVehicle(vehicleId: Long) {
+        (childFragmentManager.findFragmentById(R.id.container_reminders) as? RemindersFragment)?.updateVehicle(vehicleId)
+        (childFragmentManager.findFragmentById(R.id.container_analytics) as? AnalyticsFragment)?.updateVehicle(vehicleId)
+        (childFragmentManager.findFragmentById(R.id.container_expenses) as? ExpensesFragment)?.updateVehicle(vehicleId)
+        (childFragmentManager.findFragmentById(R.id.container_trips) as? TripsFragment)?.updateVehicle(vehicleId)
     }
 
     private fun showTab(tab: Int) {
@@ -111,18 +145,9 @@ class LogsFragment : Fragment() {
             binding.recyclerLogs.adapter = if (tab == 0) fuelAdapter else serviceAdapter
         }
 
-        // Notify expenses child fragment of selected vehicle
-        if (tab == 4) {
-            val expensesFragment = childFragmentManager.findFragmentById(R.id.container_expenses) as? ExpensesFragment
-            val vehicleId = viewModel.selectedVehicleId.value
-            if (vehicleId > 0) expensesFragment?.updateVehicle(vehicleId)
-        }
-
-        // Notify trips child fragment of selected vehicle
-        if (tab == 5) {
-            val tripsFragment = childFragmentManager.findFragmentById(R.id.container_trips) as? TripsFragment
-            val vehicleId = viewModel.selectedVehicleId.value
-            if (vehicleId > 0) tripsFragment?.updateVehicle(vehicleId)
+        val vehicleId = viewModel.selectedVehicleId.value
+        if (vehicleId > 0) {
+            notifyChildFragmentsVehicle(vehicleId)
         }
     }
 

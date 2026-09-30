@@ -82,7 +82,7 @@ class ParkingFragment : Fragment() {
             ) = false
 
             override fun onSwiped(vh: RecyclerView.ViewHolder, dir: Int) {
-                val spot = adapter.currentList.getOrNull(vh.adapterPosition) ?: return
+                val spot = adapter.currentList.getOrNull(vh.bindingAdapterPosition) ?: return
                 viewModel.deleteSpot(spot)
                 Snackbar.make(binding.root, R.string.parking_deleted, Snackbar.LENGTH_SHORT).show()
             }

@@ -135,7 +135,7 @@ object HealthScoreCalculator {
 
     private fun scoreServiceRegularity(vehicle: Vehicle, lastService: ServiceLog?): Int {
         if (lastService == null) return 40 // no service record at all
-        val kmSince = vehicle.currentKm - lastService.odometer
+        val kmSince = (vehicle.currentKm - lastService.odometer).coerceAtLeast(0)
         return when {
             kmSince < 3000 -> 100
             kmSince < 5000 -> 80

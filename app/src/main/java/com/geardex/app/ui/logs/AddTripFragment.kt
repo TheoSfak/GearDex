@@ -69,6 +69,7 @@ class AddTripFragment : Fragment() {
         }
 
         // Vehicle dropdown
+        val navVehicleId = arguments?.getLong("vehicleId", -1L) ?: -1L
         binding.spinnerTripVehicle.setOnItemClickListener { _, _, pos, _ ->
             selectedVehicleIndex = pos
         }
@@ -77,13 +78,18 @@ class AddTripFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.vehicles.collect { list ->
                     vehicles = list
+                    if (list.isEmpty()) {
+                        binding.spinnerTripVehicle.setText("", false)
+                        return@collect
+                    }
                     val names = list.map { "${it.make} ${it.model}" }
                     val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, names)
                     binding.spinnerTripVehicle.setAdapter(adapter)
-                    if (names.isNotEmpty()) {
-                        binding.spinnerTripVehicle.setText(names[0], false)
-                        selectedVehicleIndex = 0
-                    }
+
+                    val targetVehicle = if (navVehicleId > 0) list.find { it.id == navVehicleId } else null
+                    val index = if (targetVehicle != null) list.indexOf(targetVehicle) else selectedVehicleIndex.coerceIn(0, list.lastIndex)
+                    selectedVehicleIndex = index
+                    binding.spinnerTripVehicle.setText(names[index], false)
                 }
             }
         }

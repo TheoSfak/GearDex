@@ -102,6 +102,14 @@ class AnalyticsFragment : Fragment() {
         }
     }
 
+    fun updateVehicle(vehicleId: Long) {
+        viewModel.selectVehicle(vehicleId)
+        val vehicle = viewModel.vehicles.value.find { it.id == vehicleId }
+        if (vehicle != null && _binding != null) {
+            binding.spinnerAnalyticsVehicle.setText("${vehicle.make} ${vehicle.model}", false)
+        }
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

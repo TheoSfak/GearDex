@@ -79,7 +79,11 @@ class GarageFragment : Fragment() {
         }
 
         binding.rowOnboardingService.setOnClickListener {
-            findNavController().navigate(R.id.addServiceLogFragment)
+            val bundle = android.os.Bundle().apply {
+                val firstVehicleId = viewModel.vehicles.value.firstOrNull()?.id ?: -1L
+                if (firstVehicleId > 0) putLong("vehicleId", firstVehicleId)
+            }
+            findNavController().navigate(R.id.addServiceLogFragment, bundle)
         }
 
         viewLifecycleOwner.lifecycleScope.launch {

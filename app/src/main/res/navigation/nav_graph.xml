@@ -69,12 +69,22 @@
     <fragment
         android:id="@+id/addFuelLogFragment"
         android:name="com.geardex.app.ui.logs.AddFuelLogFragment"
-        android:label="@string/logs_add_fuel" />
+        android:label="@string/logs_add_fuel">
+        <argument
+            android:name="vehicleId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
 
     <fragment
         android:id="@+id/addServiceLogFragment"
         android:name="com.geardex.app.ui.logs.AddServiceLogFragment"
-        android:label="@string/logs_add_service" />
+        android:label="@string/logs_add_service">
+        <argument
+            android:name="vehicleId"
+            app:argType="long"
+            android:defaultValue="-1L" />
+    </fragment>
 
     <fragment
         android:id="@+id/addReminderFragment"

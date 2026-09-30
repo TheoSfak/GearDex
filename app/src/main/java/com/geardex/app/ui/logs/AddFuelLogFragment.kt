@@ -8,18 +8,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.geardex.app.R
+import com.geardex.app.data.local.entity.Vehicle
 import com.geardex.app.databinding.FragmentAddFuelLogBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +43,7 @@ class AddFuelLogFragment : Fragment() {
 
     private var cameraImageUri: Uri? = null
     private var scannedReceiptDate: Long? = null
+    private var vehiclesList = emptyList<Vehicle>()
 
     private val requestCameraPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -63,6 +68,14 @@ class AddFuelLogFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val navVehicleId = arguments?.getLong("vehicleId", -1L) ?: -1L
+
+        binding.spinnerFuelVehicle.setOnItemClickListener { _, _, pos, _ ->
+            if (pos in vehiclesList.indices) {
+                viewModel.selectVehicle(vehiclesList[pos].id)
+            }
+        }
+
         binding.btnScanReceipt.setOnClickListener {
             if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED
@@ -73,24 +86,71 @@ class AddFuelLogFragment : Fragment() {
             }
         }
 
+        // Observe vehicles and sync dropdown
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.vehicles.collect { list ->
+                    vehiclesList = list
+                    if (list.isEmpty()) {
+                        binding.spinnerFuelVehicle.setText("", false)
+                        return@collect
+                    }
+                    val names = list.map { "${it.make} ${it.model}" }
+                    val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, names)
+                    binding.spinnerFuelVehicle.setAdapter(adapter)
+
+                    val currentId = viewModel.selectedVehicleId.value
+                    val targetVehicle = when {
+                        currentId > 0 -> list.find { it.id == currentId }
+                        navVehicleId > 0 -> list.find { it.id == navVehicleId }
+                        else -> null
+                    } ?: list.first()
+
+                    val targetIndex = list.indexOf(targetVehicle).coerceAtLeast(0)
+                    binding.spinnerFuelVehicle.setText(names[targetIndex], false)
+                    viewModel.selectVehicle(targetVehicle.id)
+                }
+            }
+        }
+
         binding.btnSaveFuel.setOnClickListener {
             val vehicleId = viewModel.selectedVehicleId.value
-            if (vehicleId < 0) return@setOnClickListener
+            if (vehicleId < 0) {
+                Snackbar.make(binding.root, getString(R.string.logs_no_vehicle), Snackbar.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             val odometer = binding.etOdometer.text?.toString()?.toIntOrNull()
             val liters = binding.etLiters.text?.toString()?.toDoubleOrNull()
             val cost = binding.etCost.text?.toString()?.toDoubleOrNull()
             val notes = binding.etNotes.text?.toString() ?: ""
 
-            if (odometer == null) { binding.tilOdometer.error = getString(R.string.error_invalid_number); return@setOnClickListener }
-            if (liters == null) { binding.tilLiters.error = getString(R.string.error_invalid_number); return@setOnClickListener }
-            if (cost == null) { binding.tilCost.error = getString(R.string.error_invalid_number); return@setOnClickListener }
+            var hasError = false
+            if (odometer == null) {
+                binding.tilOdometer.error = getString(R.string.error_invalid_number)
+                hasError = true
+            } else {
+                binding.tilOdometer.error = null
+            }
+            if (liters == null) {
+                binding.tilLiters.error = getString(R.string.error_invalid_number)
+                hasError = true
+            } else {
+                binding.tilLiters.error = null
+            }
+            if (cost == null) {
+                binding.tilCost.error = getString(R.string.error_invalid_number)
+                hasError = true
+            } else {
+                binding.tilCost.error = null
+            }
+            if (hasError) return@setOnClickListener
 
             viewModel.addFuelLog(
                 vehicleId,
-                odometer,
-                liters,
-                cost,
+                odometer!!,
+                liters!!,
+                cost!!,
                 scannedReceiptDate ?: System.currentTimeMillis(),
                 notes
             )

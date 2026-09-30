@@ -65,6 +65,10 @@ class RemindersFragment : Fragment() {
         }
     }
 
+    fun updateVehicle(vehicleId: Long) {
+        viewModel.selectVehicle(vehicleId)
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

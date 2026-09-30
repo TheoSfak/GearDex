@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -18,6 +19,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.geardex.app.R
+import com.geardex.app.data.local.entity.Vehicle
 import com.geardex.app.data.local.entity.VehicleType
 import com.geardex.app.databinding.FragmentAddServiceLogBinding
 import com.google.android.material.snackbar.Snackbar
@@ -42,6 +44,7 @@ class AddServiceLogFragment : Fragment() {
     private var selectedVehicleType: VehicleType = VehicleType.CAR
     private var cameraImageUri: Uri? = null
     private var scannedReceiptDate: Long? = null
+    private var vehiclesList = emptyList<Vehicle>()
 
     private val requestCameraPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -66,6 +69,17 @@ class AddServiceLogFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val navVehicleId = arguments?.getLong("vehicleId", -1L) ?: -1L
+
+        binding.spinnerServiceVehicle.setOnItemClickListener { _, _, pos, _ ->
+            if (pos in vehiclesList.indices) {
+                val vehicle = vehiclesList[pos]
+                viewModel.selectVehicle(vehicle.id)
+                selectedVehicleType = vehicle.type
+                updateConditionalFields(vehicle.type)
+            }
+        }
+
         binding.btnScanReceipt.setOnClickListener {
             if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED
@@ -76,29 +90,59 @@ class AddServiceLogFragment : Fragment() {
             }
         }
 
-        // Show/hide vehicle-type specific fields based on selected vehicle
+        // Observe vehicles and sync dropdown & conditional fields
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.vehicles.collect { vehicles ->
-                    val id = viewModel.selectedVehicleId.value
-                    val vehicle = vehicles.find { it.id == id }
-                    if (vehicle != null) {
-                        selectedVehicleType = vehicle.type
-                        updateConditionalFields(vehicle.type)
+                viewModel.vehicles.collect { list ->
+                    vehiclesList = list
+                    if (list.isEmpty()) {
+                        binding.spinnerServiceVehicle.setText("", false)
+                        return@collect
                     }
+                    val names = list.map { "${it.make} ${it.model}" }
+                    val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, names)
+                    binding.spinnerServiceVehicle.setAdapter(adapter)
+
+                    val currentId = viewModel.selectedVehicleId.value
+                    val targetVehicle = when {
+                        currentId > 0 -> list.find { it.id == currentId }
+                        navVehicleId > 0 -> list.find { it.id == navVehicleId }
+                        else -> null
+                    } ?: list.first()
+
+                    val targetIndex = list.indexOf(targetVehicle).coerceAtLeast(0)
+                    binding.spinnerServiceVehicle.setText(names[targetIndex], false)
+                    viewModel.selectVehicle(targetVehicle.id)
+                    selectedVehicleType = targetVehicle.type
+                    updateConditionalFields(targetVehicle.type)
                 }
             }
         }
 
         binding.btnSaveService.setOnClickListener {
             val vehicleId = viewModel.selectedVehicleId.value
-            if (vehicleId < 0) return@setOnClickListener
+            if (vehicleId < 0) {
+                Snackbar.make(binding.root, getString(R.string.logs_no_vehicle), Snackbar.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             val km = binding.etServiceKm.text?.toString()?.toIntOrNull()
             val cost = binding.etServiceCost.text?.toString()?.toDoubleOrNull()
 
-            if (km == null) { binding.tilServiceKm.error = getString(R.string.error_invalid_number); return@setOnClickListener }
-            if (cost == null) { binding.tilServiceCost.error = getString(R.string.error_invalid_number); return@setOnClickListener }
+            var hasError = false
+            if (km == null) {
+                binding.tilServiceKm.error = getString(R.string.error_invalid_number)
+                hasError = true
+            } else {
+                binding.tilServiceKm.error = null
+            }
+            if (cost == null) {
+                binding.tilServiceCost.error = getString(R.string.error_invalid_number)
+                hasError = true
+            } else {
+                binding.tilServiceCost.error = null
+            }
+            if (hasError) return@setOnClickListener
 
             val checks = mapOf(
                 "oilChange" to binding.cbOilChange.isChecked,
@@ -113,7 +157,7 @@ class AddServiceLogFragment : Fragment() {
             )
 
             viewModel.addServiceLog(
-                vehicleId, km, cost, scannedReceiptDate ?: System.currentTimeMillis(),
+                vehicleId, km!!, cost!!, scannedReceiptDate ?: System.currentTimeMillis(),
                 binding.etMechanic.text?.toString() ?: "",
                 binding.etServiceNotes.text?.toString() ?: "",
                 selectedVehicleType, checks

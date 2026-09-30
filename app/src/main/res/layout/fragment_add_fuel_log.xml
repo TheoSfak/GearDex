@@ -21,6 +21,24 @@
             android:textStyle="bold"
             android:layout_marginBottom="@dimen/form_section_spacing" />
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_fuel_vehicle"
+            style="@style/Widget.Geardex.Dropdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/form_field_spacing"
+            android:hint="@string/logs_select_vehicle">
+
+            <AutoCompleteTextView
+                android:id="@+id/spinner_fuel_vehicle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/logs_select_vehicle"
+                android:inputType="none"
+                android:textColor="@color/text_primary" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- OCR scan row -->
         <LinearLayout
             android:layout_width="match_parent"

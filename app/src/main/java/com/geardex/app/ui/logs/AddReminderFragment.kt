@@ -63,19 +63,25 @@ class AddReminderFragment : Fragment() {
             picker.show(parentFragmentManager, "date_picker")
         }
 
+        val navVehicleId = arguments?.getLong("vehicleId", -1L) ?: -1L
         binding.spinnerReminderVehicle.setOnItemClickListener { _, _, pos, _ -> selectedVehicleIndex = pos }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.vehicles.collect { list ->
                     vehicles = list
+                    if (list.isEmpty()) {
+                        binding.spinnerReminderVehicle.setText("", false)
+                        return@collect
+                    }
                     val names = list.map { "${it.make} ${it.model}" }
                     val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, names)
                     binding.spinnerReminderVehicle.setAdapter(adapter)
-                    if (names.isNotEmpty()) {
-                        binding.spinnerReminderVehicle.setText(names[0], false)
-                        selectedVehicleIndex = 0
-                    }
+
+                    val targetVehicle = if (navVehicleId > 0) list.find { it.id == navVehicleId } else null
+                    val index = if (targetVehicle != null) list.indexOf(targetVehicle) else selectedVehicleIndex.coerceIn(0, list.lastIndex)
+                    selectedVehicleIndex = index
+                    binding.spinnerReminderVehicle.setText(names[index], false)
                 }
             }
         }

@@ -115,19 +115,33 @@ class AddDocumentFragment : Fragment() {
             picker.show(parentFragmentManager, "expiry_picker")
         }
 
+        val navVehicleId = arguments?.getLong("vehicleId", -1L) ?: -1L
+
         binding.btnSaveDocument.setOnClickListener {
             val uri = pickedFileUri
             if (uri == null) {
                 binding.tvPickedFile.error = getString(R.string.error_required_field)
+                Toast.makeText(requireContext(), getString(R.string.doc_no_file_selected), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val vehicles = viewModel.vehicles.value
-            if (vehicles.isEmpty()) return@setOnClickListener
+            if (vehicles.isEmpty() || selectedVehicleIndex !in vehicles.indices) {
+                Toast.makeText(requireContext(), getString(R.string.logs_no_vehicle), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            val vehicleId = vehicles.getOrNull(selectedVehicleIndex)?.id ?: return@setOnClickListener
+            val vehicleId = vehicles[selectedVehicleIndex].id
             val docType = documentTypes[selectedDocTypeIndex]
 
-            val stream = requireContext().contentResolver.openInputStream(uri) ?: return@setOnClickListener
+            val stream = try {
+                requireContext().contentResolver.openInputStream(uri)
+            } catch (e: Exception) {
+                null
+            }
+            if (stream == null) {
+                Toast.makeText(requireContext(), getString(R.string.doc_open_failed), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             binding.btnSaveDocument.isEnabled = false
             viewModel.saveDocument(vehicleId, stream, pickedFileName, docType, selectedExpiryDate) {
                 if (_binding != null && isAdded) {
@@ -142,13 +156,18 @@ class AddDocumentFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.vehicles.collect { vehicles ->
+                    if (vehicles.isEmpty()) {
+                        binding.spinnerVehicle.setText("", false)
+                        return@collect
+                    }
                     val names = vehicles.map { "${it.make} ${it.model}" }
                     val vehicleAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, names)
                     binding.spinnerVehicle.setAdapter(vehicleAdapter)
-                    if (names.isNotEmpty()) {
-                        binding.spinnerVehicle.setText(names[0], false)
-                        selectedVehicleIndex = 0
-                    }
+
+                    val targetVehicle = if (navVehicleId > 0) vehicles.find { it.id == navVehicleId } else null
+                    val index = if (targetVehicle != null) vehicles.indexOf(targetVehicle) else selectedVehicleIndex.coerceIn(0, vehicles.lastIndex)
+                    selectedVehicleIndex = index
+                    binding.spinnerVehicle.setText(names[index], false)
                 }
             }
         }
