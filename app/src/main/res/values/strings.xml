@@ -11,7 +11,6 @@
     <string name="nav_garage">Garage</string>
     <string name="nav_logs">Logs</string>
     <string name="nav_glovebox">Glovebox</string>
-    <string name="nav_ekdromes">Excursions</string>
 
     <!-- Garage -->
     <string name="garage_title">My Garage</string>
@@ -120,94 +119,9 @@
     <string name="doc_status_valid">Valid</string>
     <string name="doc_status_expiring">Expiring</string>
     <string name="doc_status_expired">Expired</string>
-
-    <!-- Ekdromes -->
-    <string name="ekdromes_title">Excursions</string>
-    <string name="ekdromes_subtitle">Discover the best driving routes</string>
-    <string name="ekdromes_suggest">Suggest an Excursion</string>
-    <string name="ekdrome_view_on_map">View on Map</string>
-
-    <!-- Community Routes -->
-    <string name="community_tab_builtin">Built-in Routes</string>
-    <string name="community_tab_community">My Routes</string>
-    <string name="community_submit_route">Add Route</string>
     <string name="community_submit">Save</string>
-    <string name="community_cancel">Cancel</string>
-    <string name="community_name_en">Route Name (English)</string>
-    <string name="community_name_el">Route Name (Greek)</string>
-    <string name="community_region">Region</string>
-    <string name="community_difficulty">Difficulty</string>
-    <string name="community_distance">Distance</string>
-    <string name="community_tags">Tags</string>
-    <string name="community_desc_en">Description (English)</string>
-    <string name="community_desc_el">Description (Greek)</string>
-    <string name="community_latitude">Latitude</string>
-    <string name="community_longitude">Longitude</string>
-    <string name="community_name_required">Route name is required</string>
     <string name="community_submit_success">Route saved locally.</string>
     <string name="community_submit_error">Failed to save route.</string>
-    <string name="community_firebase_required">This feature is stored locally on this device.</string>
-    <string name="community_empty">No custom routes yet.\nAdd your first offline route.</string>
-    <string name="community_start_location">Start Location (e.g. Chania)</string>
-    <string name="community_end_location">End Location (e.g. Hora Sfakion)</string>
-    <string name="community_waypoints">Waypoints (optional stops along the way)</string>
-    <string name="community_add_waypoint">+ Add Waypoint</string>
-    <string name="community_waypoint_hint">Waypoint %1$d</string>
-    <string name="ekdrome_navigate">Navigate</string>
-    <string name="ekdrome_no_map_app">No maps app available</string>
-
-    <!-- Trip Cost Estimator -->
-    <string name="trip_cost_button">Cost</string>
-    <string name="trip_cost_title">Trip Cost Estimator</string>
-    <string name="trip_cost_select_vehicle">Select Vehicle</string>
-    <string name="trip_cost_route_distance">%1$s — %2$d km</string>
-    <string name="trip_cost_consumption_hint">Fuel Consumption</string>
-    <string name="trip_cost_fuel_price_hint">Fuel Price</string>
-    <string name="trip_cost_consumption_default">Default estimate for %1$s (editable)</string>
-    <string name="trip_cost_consumption_from_logs">Based on your fuel log average</string>
-    <string name="trip_cost_calculate">Calculate</string>
-    <string name="trip_cost_estimated_cost">Estimated Trip Cost</string>
-    <string name="trip_cost_breakdown">%1$s L needed · %2$s L/100km · €%3$s/L</string>
-    <string name="trip_cost_fill_fields">Please fill in consumption and fuel price</string>
-
-    <!-- Reviews -->
-    <string name="review_title">Reviews</string>
-    <string name="review_title_for">Reviews — %1$s</string>
-    <string name="review_add">Add Local Review</string>
-    <string name="review_rate_route">Rate This Route</string>
-    <string name="review_your_rating">Your Rating</string>
-    <string name="review_comment_hint">Comment (optional)</string>
-    <string name="review_empty">No local reviews yet.\nAdd your own notes for this route.</string>
-    <string name="review_submit_success">Review saved locally.</string>
-    <string name="review_submit_error">Failed to save review.</string>
-    <string name="ekdromes_filter_region">Filter by Region</string>
-    <string name="ekdromes_filter_tags">Filter by Type</string>
-    <string name="ekdrome_tag_moto">Moto-Friendly</string>
-    <string name="ekdrome_tag_asphalt">Asphalt Only</string>
-    <string name="ekdrome_tag_offroad">4x4 / Off-Road</string>
-    <string name="ekdrome_tag_twisty">Twisty Curves</string>
-    <string name="ekdrome_tag_scenic">Scenic</string>
-    <string name="ekdrome_region_crete">Crete</string>
-    <string name="ekdrome_region_peloponnese">Peloponnese</string>
-    <string name="ekdrome_region_macedonia">Macedonia</string>
-    <string name="ekdrome_region_epirus">Epirus</string>
-    <string name="ekdrome_region_attica">Attica</string>
-    <string name="ekdrome_region_thessaly">Thessaly</string>
-    <string name="ekdrome_region_dodecanese">Dodecanese</string>
-    <string name="ekdrome_difficulty_easy">Easy</string>
-    <string name="ekdrome_difficulty_medium">Medium</string>
-    <string name="ekdrome_difficulty_hard">Hard</string>
-    <string name="ekdromes_coming_soon">Community routes coming soon</string>
-
-    <!-- Saved Routes -->
-    <string name="community_tab_saved">Saved</string>
-    <string name="saved_routes_empty">No saved routes yet.\nBookmark routes to find them here!</string>
-    <string name="route_detail_title">Route Details</string>
-    <string name="route_detail_save">Save Route</string>
-    <string name="route_detail_path">Route Path</string>
-    <string name="suggest_route_title">Add Route</string>
-    <string name="suggest_route_location_section">Route Location</string>
-
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Language, reports &amp; updates</string>

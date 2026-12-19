@@ -88,8 +88,7 @@ class MainActivity : AppCompatActivity() {
             R.id.garageFragment,
             R.id.logsFragment,
             R.id.gloveboxFragment,
-            R.id.parkingFragment,
-            R.id.ekdromesFragment
+            R.id.parkingFragment
         )
         val appBarConfig = AppBarConfiguration(topLevelIds)
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfig)

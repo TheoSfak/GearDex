@@ -1,4 +1,1 @@
-New: "Finish setup" checklist on the Garage screen walks you through your first four steps - add a vehicle, create a maintenance reminder, save a document, and log a service. Tap any step to go straight there.
-
-Fixed: resolved an issue where service and fuel logs could fail to save during onboarding.
-Fixed: screen cutouts are properly respected in landscape mode.
+Removed: the Excursions tab has been retired to focus on the core vehicle-management features.

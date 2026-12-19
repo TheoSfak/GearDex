@@ -11,7 +11,6 @@
     <string name="nav_garage">Garage</string>
     <string name="nav_logs">Carnet</string>
     <string name="nav_glovebox">Dossier</string>
-    <string name="nav_ekdromes">Escapades</string>
 
     <!-- Garage -->
     <string name="garage_title">Mon garage</string>
@@ -118,94 +117,9 @@
     <string name="doc_status_valid">Valide</string>
     <string name="doc_status_expiring">Expire bientôt</string>
     <string name="doc_status_expired">Expiré</string>
-
-    <!-- Ekdromes -->
-    <string name="ekdromes_title">Escapades</string>
-    <string name="ekdromes_subtitle">Découvrez les meilleurs itinéraires</string>
-    <string name="ekdromes_suggest">Proposer une escapade</string>
-    <string name="ekdrome_view_on_map">Voir sur la carte</string>
-
-    <!-- Community Routes -->
-    <string name="community_tab_builtin">Itinéraires intégrés</string>
-    <string name="community_tab_community">Mes itinéraires</string>
-    <string name="community_submit_route">Ajouter un itinéraire</string>
     <string name="community_submit">Enregistrer</string>
-    <string name="community_cancel">Annuler</string>
-    <string name="community_name_en">Nom de l’itinéraire (anglais)</string>
-    <string name="community_name_el">Nom de l’itinéraire (grec)</string>
-    <string name="community_region">Région</string>
-    <string name="community_difficulty">Difficulté</string>
-    <string name="community_distance">Distance</string>
-    <string name="community_tags">Tags</string>
-    <string name="community_desc_en">Description (anglais)</string>
-    <string name="community_desc_el">Description (grec)</string>
-    <string name="community_latitude">Latitude</string>
-    <string name="community_longitude">Longitude</string>
-    <string name="community_name_required">Le nom de l’itinéraire est requis</string>
     <string name="community_submit_success">Itinéraire enregistré localement.</string>
     <string name="community_submit_error">Impossible d’enregistrer l’itinéraire.</string>
-    <string name="community_firebase_required">Cette fonction est stockée localement sur cet appareil.</string>
-    <string name="community_empty">Aucun itinéraire personnalisé.\nAjoutez votre premier itinéraire hors ligne.</string>
-    <string name="community_start_location">Point de départ (ex. Chania)</string>
-    <string name="community_end_location">Destination (ex. Hora Sfakion)</string>
-    <string name="community_waypoints">Étapes (arrêts optionnels)</string>
-    <string name="community_add_waypoint">+ Ajouter une étape</string>
-    <string name="community_waypoint_hint">Étape %1$d</string>
-    <string name="ekdrome_navigate">Naviguer</string>
-    <string name="ekdrome_no_map_app">Aucune application de cartes disponible</string>
-
-    <!-- Trip Cost Estimator -->
-    <string name="trip_cost_button">Coût</string>
-    <string name="trip_cost_title">Estimateur de coût de trajet</string>
-    <string name="trip_cost_select_vehicle">Sélectionner un véhicule</string>
-    <string name="trip_cost_route_distance">%1$s — %2$d km</string>
-    <string name="trip_cost_consumption_hint">Consommation</string>
-    <string name="trip_cost_fuel_price_hint">Prix du carburant</string>
-    <string name="trip_cost_consumption_default">Estimation par défaut pour %1$s (modifiable)</string>
-    <string name="trip_cost_consumption_from_logs">Basé sur votre moyenne de carburant</string>
-    <string name="trip_cost_calculate">Calculer</string>
-    <string name="trip_cost_estimated_cost">Coût estimé du trajet</string>
-    <string name="trip_cost_breakdown">%1$s L nécessaires · %2$s L/100km · €%3$s/L</string>
-    <string name="trip_cost_fill_fields">Veuillez renseigner consommation et prix du carburant</string>
-
-    <!-- Reviews -->
-    <string name="review_title">Avis</string>
-    <string name="review_title_for">Avis — %1$s</string>
-    <string name="review_add">Ajouter un avis local</string>
-    <string name="review_rate_route">Noter cet itinéraire</string>
-    <string name="review_your_rating">Votre note</string>
-    <string name="review_comment_hint">Commentaire (facultatif)</string>
-    <string name="review_empty">Aucun avis local.\nAjoutez vos propres notes pour cet itinéraire.</string>
-    <string name="review_submit_success">Avis enregistré localement.</string>
-    <string name="review_submit_error">Impossible d’enregistrer l’avis.</string>
-    <string name="ekdromes_filter_region">Filtrer par région</string>
-    <string name="ekdromes_filter_tags">Filtrer par type</string>
-    <string name="ekdrome_tag_moto">Adapté aux motos</string>
-    <string name="ekdrome_tag_asphalt">Asphalte uniquement</string>
-    <string name="ekdrome_tag_offroad">4x4 / Tout-terrain</string>
-    <string name="ekdrome_tag_twisty">Virages</string>
-    <string name="ekdrome_tag_scenic">Panoramique</string>
-    <string name="ekdrome_region_crete">Crète</string>
-    <string name="ekdrome_region_peloponnese">Péloponnèse</string>
-    <string name="ekdrome_region_macedonia">Macédoine</string>
-    <string name="ekdrome_region_epirus">Épire</string>
-    <string name="ekdrome_region_attica">Attique</string>
-    <string name="ekdrome_region_thessaly">Thessalie</string>
-    <string name="ekdrome_region_dodecanese">Dodécanèse</string>
-    <string name="ekdrome_difficulty_easy">Facile</string>
-    <string name="ekdrome_difficulty_medium">Moyen</string>
-    <string name="ekdrome_difficulty_hard">Difficile</string>
-    <string name="ekdromes_coming_soon">Itinéraires communautaires bientôt disponibles</string>
-
-    <!-- Saved Routes -->
-    <string name="community_tab_saved">Enregistrés</string>
-    <string name="saved_routes_empty">Aucun itinéraire enregistré.\nAjoutez des favoris pour les retrouver ici !</string>
-    <string name="route_detail_title">Détails de l’itinéraire</string>
-    <string name="route_detail_save">Enregistrer l’itinéraire</string>
-    <string name="route_detail_path">Tracé de l’itinéraire</string>
-    <string name="suggest_route_title">Ajouter un itinéraire</string>
-    <string name="suggest_route_location_section">Localisation de l’itinéraire</string>
-
     <!-- Settings -->
     <string name="settings_title">Paramètres</string>
     <string name="settings_subtitle">Langue, rapports et mises à jour</string>

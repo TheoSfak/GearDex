@@ -45,6 +45,11 @@ Per-locale text lives in `app/src/playstore/play/release-notes/<locale>/producti
 where Gradle Play Publisher reads it. Play caps each language at 500 characters.
 See `play-publishing-setup.md` for uploading from the command line.
 
+### 1.6.19 (versionCode 34)
+
+Removed the Ekdromes (Excursions) feature entirely — UI, routes/reviews data, navigation,
+and bottom nav entry — to focus on core vehicle-management features.
+
 ### 1.6.18 (versionCode 33)
 
 Fix service and fuel log saving during onboarding and when opened without pre-selected vehicle.

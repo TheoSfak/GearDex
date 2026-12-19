@@ -16,8 +16,4 @@
         android:id="@+id/parkingFragment"
         android:icon="@drawable/ic_parking"
         android:title="@string/nav_parking" />
-    <item
-        android:id="@+id/ekdromesFragment"
-        android:icon="@drawable/ic_nav_ekdromes"
-        android:title="@string/nav_ekdromes" />
 </menu>

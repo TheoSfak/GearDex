@@ -1,6 +1,6 @@
 # GearDex 🚗
 
-A modern Android vehicle management app built with Kotlin. Track your vehicles, maintenance, fuel, expenses, trips, and discover scenic Greek driving routes.
+A modern Android vehicle management app built with Kotlin. Track your vehicles, maintenance, fuel, expenses, and trips.
 
 ## Features
 
@@ -8,7 +8,6 @@ A modern Android vehicle management app built with Kotlin. Track your vehicles, 
 - **Garage** — Manage Cars, Motorcycles, and ATVs with full vehicle profiles and odometer tracking
 - **Logs** — Fuel economy calculations, service history (oil change, brakes, timing belt, etc.), and tabbed analytics
 - **Glovebox** — Secure on-device storage for KTEO, insurance, road tax, and other documents with ML Kit OCR scan
-- **Ekdromes** — Curated Greek driving routes with region, difficulty filters, bookmarks, and community suggestions
 - **Cloud Sync** — Optional Firebase backend to sync data across devices
 - **Bilingual** — Full English and Greek (Ελληνικά) support
 

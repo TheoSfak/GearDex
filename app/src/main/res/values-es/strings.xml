@@ -11,7 +11,6 @@
     <string name="nav_garage">Garaje</string>
     <string name="nav_logs">Registros</string>
     <string name="nav_glovebox">Documentos</string>
-    <string name="nav_ekdromes">Rutas</string>
 
     <!-- Garage -->
     <string name="garage_title">Mi garaje</string>
@@ -118,94 +117,9 @@
     <string name="doc_status_valid">Válido</string>
     <string name="doc_status_expiring">Caduca pronto</string>
     <string name="doc_status_expired">Caducado</string>
-
-    <!-- Ekdromes -->
-    <string name="ekdromes_title">Rutas</string>
-    <string name="ekdromes_subtitle">Descubre las mejores rutas de conducción</string>
-    <string name="ekdromes_suggest">Sugerir una ruta</string>
-    <string name="ekdrome_view_on_map">Ver en el mapa</string>
-
-    <!-- Community Routes -->
-    <string name="community_tab_builtin">Rutas incluidas</string>
-    <string name="community_tab_community">Mis rutas</string>
-    <string name="community_submit_route">Añadir ruta</string>
     <string name="community_submit">Guardar</string>
-    <string name="community_cancel">Cancelar</string>
-    <string name="community_name_en">Nombre de ruta (inglés)</string>
-    <string name="community_name_el">Nombre de ruta (griego)</string>
-    <string name="community_region">Región</string>
-    <string name="community_difficulty">Dificultad</string>
-    <string name="community_distance">Distancia</string>
-    <string name="community_tags">Etiquetas</string>
-    <string name="community_desc_en">Descripción (inglés)</string>
-    <string name="community_desc_el">Descripción (griego)</string>
-    <string name="community_latitude">Latitud</string>
-    <string name="community_longitude">Longitud</string>
-    <string name="community_name_required">El nombre de la ruta es obligatorio</string>
     <string name="community_submit_success">Ruta guardada localmente.</string>
     <string name="community_submit_error">No se pudo guardar la ruta.</string>
-    <string name="community_firebase_required">Esta función se guarda localmente en este dispositivo.</string>
-    <string name="community_empty">Aún no hay rutas personalizadas.\nAñade tu primera ruta sin conexión.</string>
-    <string name="community_start_location">Punto de inicio (p. ej. Chania)</string>
-    <string name="community_end_location">Destino (p. ej. Hora Sfakion)</string>
-    <string name="community_waypoints">Paradas (puntos opcionales)</string>
-    <string name="community_add_waypoint">+ Añadir parada</string>
-    <string name="community_waypoint_hint">Parada %1$d</string>
-    <string name="ekdrome_navigate">Navegar</string>
-    <string name="ekdrome_no_map_app">No hay app de mapas disponible</string>
-
-    <!-- Trip Cost Estimator -->
-    <string name="trip_cost_button">Coste</string>
-    <string name="trip_cost_title">Estimador de coste de viaje</string>
-    <string name="trip_cost_select_vehicle">Seleccionar vehículo</string>
-    <string name="trip_cost_route_distance">%1$s — %2$d km</string>
-    <string name="trip_cost_consumption_hint">Consumo de combustible</string>
-    <string name="trip_cost_fuel_price_hint">Precio del combustible</string>
-    <string name="trip_cost_consumption_default">Estimación por defecto para %1$s (editable)</string>
-    <string name="trip_cost_consumption_from_logs">Basado en tu media de combustible</string>
-    <string name="trip_cost_calculate">Calcular</string>
-    <string name="trip_cost_estimated_cost">Coste estimado del viaje</string>
-    <string name="trip_cost_breakdown">%1$s L necesarios · %2$s L/100km · €%3$s/L</string>
-    <string name="trip_cost_fill_fields">Rellena consumo y precio del combustible</string>
-
-    <!-- Reviews -->
-    <string name="review_title">Reseñas</string>
-    <string name="review_title_for">Reseñas — %1$s</string>
-    <string name="review_add">Añadir reseña local</string>
-    <string name="review_rate_route">Valorar esta ruta</string>
-    <string name="review_your_rating">Tu valoración</string>
-    <string name="review_comment_hint">Comentario (opcional)</string>
-    <string name="review_empty">Aún no hay reseñas locales.\nAñade tus propias notas para esta ruta.</string>
-    <string name="review_submit_success">Reseña guardada localmente.</string>
-    <string name="review_submit_error">No se pudo guardar la reseña.</string>
-    <string name="ekdromes_filter_region">Filtrar por región</string>
-    <string name="ekdromes_filter_tags">Filtrar por tipo</string>
-    <string name="ekdrome_tag_moto">Apta para motos</string>
-    <string name="ekdrome_tag_asphalt">Solo asfalto</string>
-    <string name="ekdrome_tag_offroad">4x4 / Todoterreno</string>
-    <string name="ekdrome_tag_twisty">Curvas</string>
-    <string name="ekdrome_tag_scenic">Panorámica</string>
-    <string name="ekdrome_region_crete">Creta</string>
-    <string name="ekdrome_region_peloponnese">Peloponeso</string>
-    <string name="ekdrome_region_macedonia">Macedonia</string>
-    <string name="ekdrome_region_epirus">Epiro</string>
-    <string name="ekdrome_region_attica">Ática</string>
-    <string name="ekdrome_region_thessaly">Tesalia</string>
-    <string name="ekdrome_region_dodecanese">Dodecaneso</string>
-    <string name="ekdrome_difficulty_easy">Fácil</string>
-    <string name="ekdrome_difficulty_medium">Media</string>
-    <string name="ekdrome_difficulty_hard">Difícil</string>
-    <string name="ekdromes_coming_soon">Rutas de la comunidad próximamente</string>
-
-    <!-- Saved Routes -->
-    <string name="community_tab_saved">Guardadas</string>
-    <string name="saved_routes_empty">Aún no hay rutas guardadas.\nMarca rutas para encontrarlas aquí.</string>
-    <string name="route_detail_title">Detalles de la ruta</string>
-    <string name="route_detail_save">Guardar ruta</string>
-    <string name="route_detail_path">Trazado de la ruta</string>
-    <string name="suggest_route_title">Añadir ruta</string>
-    <string name="suggest_route_location_section">Ubicación de la ruta</string>
-
     <!-- Settings -->
     <string name="settings_title">Ajustes</string>
     <string name="settings_subtitle">Idioma, informes y actualizaciones</string>

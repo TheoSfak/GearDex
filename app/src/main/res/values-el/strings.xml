@@ -11,7 +11,6 @@
     <string name="nav_garage">Γκαράζ</string>
     <string name="nav_logs">Αρχεία</string>
     <string name="nav_glovebox">Ντοσιέ</string>
-    <string name="nav_ekdromes">Εκδρομές</string>
 
     <!-- Garage -->
     <string name="garage_title">Το Γκαράζ μου</string>
@@ -120,94 +119,9 @@
     <string name="doc_status_valid">Ενεργό</string>
     <string name="doc_status_expiring">Λήγει σύντομα</string>
     <string name="doc_status_expired">Ληγμένο</string>
-
-    <!-- Ekdromes -->
-    <string name="ekdromes_title">Εκδρομές</string>
-    <string name="ekdromes_subtitle">Ανακαλύψτε τις καλύτερες διαδρομές</string>
-    <string name="ekdromes_suggest">Προτείνετε μια Εκδρομή</string>
-    <string name="ekdrome_view_on_map">Προβολή στον Χάρτη</string>
-
-    <!-- Community Routes -->
-    <string name="community_tab_builtin">Ενσωματωμένες</string>
-    <string name="community_tab_community">Οι Διαδρομές μου</string>
-    <string name="community_submit_route">Προσθήκη Διαδρομής</string>
     <string name="community_submit">Αποθήκευση</string>
-    <string name="community_cancel">Άκυρο</string>
-    <string name="community_name_en">Όνομα Διαδρομής (Αγγλικά)</string>
-    <string name="community_name_el">Όνομα Διαδρομής (Ελληνικά)</string>
-    <string name="community_region">Περιοχή</string>
-    <string name="community_difficulty">Δυσκολία</string>
-    <string name="community_distance">Απόσταση</string>
-    <string name="community_tags">Ετικέτες</string>
-    <string name="community_desc_en">Περιγραφή (Αγγλικά)</string>
-    <string name="community_desc_el">Περιγραφή (Ελληνικά)</string>
-    <string name="community_latitude">Γεωγραφικό Πλάτος</string>
-    <string name="community_longitude">Γεωγραφικό Μήκος</string>
-    <string name="community_name_required">Το όνομα διαδρομής είναι υποχρεωτικό</string>
     <string name="community_submit_success">Η διαδρομή αποθηκεύτηκε τοπικά.</string>
     <string name="community_submit_error">Αποτυχία αποθήκευσης διαδρομής.</string>
-    <string name="community_firebase_required">Αυτή η λειτουργία αποθηκεύεται τοπικά στη συσκευή.</string>
-    <string name="community_empty">Δεν υπάρχουν δικές σας διαδρομές ακόμα.\nΠροσθέστε την πρώτη offline διαδρομή.</string>
-    <string name="community_start_location">Αφετηρία (π.χ. Χανιά)</string>
-    <string name="community_end_location">Προορισμός (π.χ. Χώρα Σφακίων)</string>
-    <string name="community_waypoints">Ενδιάμεσες στάσεις (προαιρετικά)</string>
-    <string name="community_add_waypoint">+ Προσθήκη Στάσης</string>
-    <string name="community_waypoint_hint">Στάση %1$d</string>
-    <string name="ekdrome_navigate">Πλοήγηση</string>
-    <string name="ekdrome_no_map_app">Δεν υπάρχει διαθέσιμη εφαρμογή χαρτών</string>
-
-    <!-- Εκτίμηση Κόστους Διαδρομής -->
-    <string name="trip_cost_button">Κόστος</string>
-    <string name="trip_cost_title">Εκτίμηση Κόστους Διαδρομής</string>
-    <string name="trip_cost_select_vehicle">Επιλέξτε Όχημα</string>
-    <string name="trip_cost_route_distance">%1$s — %2$d χλμ</string>
-    <string name="trip_cost_consumption_hint">Κατανάλωση Καυσίμου</string>
-    <string name="trip_cost_fuel_price_hint">Τιμή Καυσίμου</string>
-    <string name="trip_cost_consumption_default">Προεπιλογή για %1$s (επεξεργάσιμη)</string>
-    <string name="trip_cost_consumption_from_logs">Βάσει μέσου όρου καυσίμων σας</string>
-    <string name="trip_cost_calculate">Υπολογισμός</string>
-    <string name="trip_cost_estimated_cost">Εκτιμώμενο Κόστος Διαδρομής</string>
-    <string name="trip_cost_breakdown">%1$s L απαιτούνται · %2$s L/100χλμ · €%3$s/L</string>
-    <string name="trip_cost_fill_fields">Συμπληρώστε κατανάλωση και τιμή καυσίμου</string>
-
-    <!-- Κριτικές -->
-    <string name="review_title">Κριτικές</string>
-    <string name="review_title_for">Κριτικές — %1$s</string>
-    <string name="review_add">Τοπική Κριτική</string>
-    <string name="review_rate_route">Αξιολόγησε τη Διαδρομή</string>
-    <string name="review_your_rating">Η Βαθμολογία σου</string>
-    <string name="review_comment_hint">Σχόλιο (προαιρετικό)</string>
-    <string name="review_empty">Δεν υπάρχουν τοπικές κριτικές ακόμα.\nΠροσθέστε δικές σας σημειώσεις για τη διαδρομή.</string>
-    <string name="review_submit_success">Η κριτική αποθηκεύτηκε τοπικά.</string>
-    <string name="review_submit_error">Αποτυχία αποθήκευσης κριτικής.</string>
-    <string name="ekdromes_filter_region">Φιλτράρισμα ανά Περιοχή</string>
-    <string name="ekdromes_filter_tags">Φιλτράρισμα ανά Τύπο</string>
-    <string name="ekdrome_tag_moto">Φιλικό για Μοτό</string>
-    <string name="ekdrome_tag_asphalt">Μόνο Άσφαλτος</string>
-    <string name="ekdrome_tag_offroad">4x4 / Off-Road</string>
-    <string name="ekdrome_tag_twisty">Στροφές</string>
-    <string name="ekdrome_tag_scenic">Πανοραμική</string>
-    <string name="ekdrome_region_crete">Κρήτη</string>
-    <string name="ekdrome_region_peloponnese">Πελοπόννησος</string>
-    <string name="ekdrome_region_macedonia">Μακεδονία</string>
-    <string name="ekdrome_region_epirus">Ήπειρος</string>
-    <string name="ekdrome_region_attica">Αττική</string>
-    <string name="ekdrome_region_thessaly">Θεσσαλία</string>
-    <string name="ekdrome_region_dodecanese">Δωδεκάνησα</string>
-    <string name="ekdrome_difficulty_easy">Εύκολο</string>
-    <string name="ekdrome_difficulty_medium">Μέτριο</string>
-    <string name="ekdrome_difficulty_hard">Δύσκολο</string>
-    <string name="ekdromes_coming_soon">Διαδρομές κοινότητας σύντομα</string>
-
-    <!-- Αποθηκευμένες Διαδρομές -->
-    <string name="community_tab_saved">Αποθηκευμένα</string>
-    <string name="saved_routes_empty">Δεν υπάρχουν αποθηκευμένες διαδρομές.\nΠροσθέστε σελιδοδείκτη σε διαδρομές για να τις βρείτε εδώ!</string>
-    <string name="route_detail_title">Λεπτομέρειες Διαδρομής</string>
-    <string name="route_detail_save">Αποθήκευση Διαδρομής</string>
-    <string name="route_detail_path">Πορεία Διαδρομής</string>
-    <string name="suggest_route_title">Προσθήκη Διαδρομής</string>
-    <string name="suggest_route_location_section">Τοποθεσία Διαδρομής</string>
-
     <!-- Settings -->
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_subtitle">Γλώσσα, αναφορές &amp; ενημερώσεις</string>

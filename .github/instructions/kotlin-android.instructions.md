@@ -8,7 +8,7 @@ applyTo: "**/*.kt"
 
 | Type | Pattern | Example |
 |------|---------|---------|
-| Fragment | `{Feature}Fragment` | `EkdromesFragment` |
+| Fragment | `{Feature}Fragment` | `GloveboxFragment` |
 | ViewModel | `{Feature}ViewModel` | `LogsViewModel` |
 | Adapter | `{Entity}Adapter` | `FuelLogAdapter` |
 | Entity | singular PascalCase | `FuelLog`, `ServiceLog` |

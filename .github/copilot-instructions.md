@@ -37,7 +37,7 @@ Fragment (ViewBinding)
 
 ```
 com.geardex.app
-├── ui.{garage,logs,glovebox,ekdromes,settings}   # Fragments + ViewModels + Adapters
+├── ui.{garage,logs,glovebox,settings}             # Fragments + ViewModels + Adapters
 ├── data.local.entity                              # Room entities
 ├── data.local.dao                                 # Room DAOs
 ├── data.repository                               # Business logic

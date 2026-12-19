@@ -27,7 +27,7 @@ GearDex helps you manage your vehicles in one organized garage. Track cars, moto
 
 Keep your garage up to date with fuel economy calculations, service history, cost analytics, and vehicle health insights. Store important vehicle documents such as insurance, KTEO, road tax, and service receipts in the digital glovebox. Use camera-based receipt scanning to speed up data entry, with OCR handled on device.
 
-GearDex also includes trip logging, parking spot saving, drive sessions, service shop notes, route discovery, local route reviews, and marketplace-style part tracking. The app is designed for everyday vehicle ownership: simple enough for quick fuel logs, detailed enough for long-term maintenance planning.
+GearDex also includes trip logging, parking spot saving, drive sessions, service shop notes, and marketplace-style part tracking. The app is designed for everyday vehicle ownership: simple enough for quick fuel logs, detailed enough for long-term maintenance planning.
 
 Key features:
 - Vehicle garage for cars, motorcycles, and ATVs
@@ -37,7 +37,6 @@ Key features:
 - On-device OCR receipt scanning
 - Parking saver with optional location support
 - Vehicle health score and cost analytics
-- Route discovery and local route notes
 - Home screen widget
 - English and Greek support
 
@@ -59,7 +58,6 @@ Phone screenshots:
 - `play-store/screenshots/phone/02-parking.jpg`
 - `play-store/screenshots/phone/03-logs.jpg`
 - `play-store/screenshots/phone/04-glovebox.jpg`
-- `play-store/screenshots/phone/05-excursions.jpg`
 
 ## App Setup
 
