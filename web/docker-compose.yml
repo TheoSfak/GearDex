@@ -1,0 +1,42 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: local
+      BASE_URL: http://localhost:8080
+      CORS_ORIGIN: "*"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: geardex_routes
+      DB_USER: geardex
+      DB_PASS: geardex_dev_pass
+      ROUTING_PROVIDER: osrm
+      OSRM_BASE_URL: https://router.project-osrm.org
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: geardex_routes
+      MARIADB_USER: geardex
+      MARIADB_PASSWORD: geardex_dev_pass
+      MARIADB_ROOT_PASSWORD: root_dev_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:

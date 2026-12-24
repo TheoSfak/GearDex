@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import androidx.room.migration.AutoMigrationSpec
+import com.geardex.app.data.local.dao.CachedRouteDao
 import com.geardex.app.data.local.dao.DriveSessionDao
 import com.geardex.app.data.local.dao.ExpenseDao
 import com.geardex.app.data.local.dao.FavoriteShopDao
@@ -19,6 +20,7 @@ import com.geardex.app.data.local.dao.ServiceLogDao
 import com.geardex.app.data.local.dao.TripDao
 import com.geardex.app.data.local.dao.VehicleDao
 import com.geardex.app.data.local.dao.WatchlistDao
+import com.geardex.app.data.local.entity.CachedRoute
 import com.geardex.app.data.local.entity.DocumentType
 import com.geardex.app.data.local.entity.DriveSession
 import com.geardex.app.data.local.entity.Expense
@@ -77,10 +79,10 @@ class Converters {
 class RemoveEkdromesTablesMigration : AutoMigrationSpec
 
 @Database(
-    entities = [Vehicle::class, FuelLog::class, ServiceLog::class, GloveboxDocument::class, MaintenanceReminder::class, Expense::class, Trip::class, WatchlistItem::class, DriveSession::class, FavoriteShop::class, ParkingSpot::class, ServicePlan::class],
-    version = 10,
+    entities = [Vehicle::class, FuelLog::class, ServiceLog::class, GloveboxDocument::class, MaintenanceReminder::class, Expense::class, Trip::class, WatchlistItem::class, DriveSession::class, FavoriteShop::class, ParkingSpot::class, ServicePlan::class, CachedRoute::class],
+    version = 11,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5), AutoMigration(from = 5, to = 6), AutoMigration(from = 6, to = 7), AutoMigration(from = 7, to = 8), AutoMigration(from = 8, to = 9), AutoMigration(from = 9, to = 10, spec = RemoveEkdromesTablesMigration::class)]
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4), AutoMigration(from = 4, to = 5), AutoMigration(from = 5, to = 6), AutoMigration(from = 6, to = 7), AutoMigration(from = 7, to = 8), AutoMigration(from = 8, to = 9), AutoMigration(from = 9, to = 10, spec = RemoveEkdromesTablesMigration::class), AutoMigration(from = 10, to = 11)]
 )
 @TypeConverters(Converters::class)
 abstract class GearDexDatabase : RoomDatabase() {
@@ -96,4 +98,5 @@ abstract class GearDexDatabase : RoomDatabase() {
     abstract fun driveSessionDao(): DriveSessionDao
     abstract fun favoriteShopDao(): FavoriteShopDao
     abstract fun parkingSpotDao(): ParkingSpotDao
+    abstract fun cachedRouteDao(): CachedRouteDao
 }

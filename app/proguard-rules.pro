@@ -64,6 +64,12 @@
 -keep class androidx.datastore.** { *; }
 -dontwarn androidx.datastore.**
 
+# ── osmdroid & OkHttp ──
+-keep class org.osmdroid.** { *; }
+-dontwarn org.osmdroid.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+
 # ── Keep R8 from stripping Parcelable/Serializable ──
 -keepclassmembers class * implements android.os.Parcelable {
     public static final ** CREATOR;

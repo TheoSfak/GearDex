@@ -221,4 +221,48 @@
         android:name="com.geardex.app.ui.parking.ParkingFragment"
         android:label="@string/parking_title" />
 
+    <!-- ── Routes & Live GPS ──────────────────────────────── -->
+    <fragment
+        android:id="@+id/routesFragment"
+        android:name="com.geardex.app.ui.routes.RoutesFragment"
+        android:label="@string/nav_routes">
+        <action
+            android:id="@+id/action_routes_to_routePlanner"
+            app:destination="@id/routePlannerFragment" />
+        <action
+            android:id="@+id/action_routes_to_routeDetail"
+            app:destination="@id/routeDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/routePlannerFragment"
+        android:name="com.geardex.app.ui.routes.RoutePlannerFragment"
+        android:label="@string/routes_plan_new">
+        <action
+            android:id="@+id/action_routePlanner_to_routeDetail"
+            app:destination="@id/routeDetailFragment"
+            app:popUpTo="@id/routesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/routeDetailFragment"
+        android:name="com.geardex.app.ui.routes.RouteDetailFragment"
+        android:label="@string/routes_detail_title">
+        <argument
+            android:name="routeCode"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_routeDetail_to_routeLive"
+            app:destination="@id/routeLiveFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/routeLiveFragment"
+        android:name="com.geardex.app.ui.routes.RouteLiveFragment"
+        android:label="@string/routes_live_title">
+        <argument
+            android:name="routeCode"
+            app:argType="string" />
+    </fragment>
+
 </navigation>

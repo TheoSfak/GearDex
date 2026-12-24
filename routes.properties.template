@@ -1,0 +1,6 @@
+# Optional config for the GearDex Routes PHP + MariaDB backend.
+# Copy this file to routes.properties (gitignored) when your domain is live.
+#
+# routes.apiBaseUrl=https://routes.yourdomain.com
+# routes.webHost=routes.yourdomain.com
+# routes.debugApiBaseUrl=http://10.0.2.2:8080

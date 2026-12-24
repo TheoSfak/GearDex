@@ -27,3 +27,7 @@ play-store/*.zip
 
 # Play Developer API service account key - never commit
 play-service-account.json
+
+# Routes backend & web config
+routes.properties
+web/.env

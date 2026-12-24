@@ -512,4 +512,45 @@
     <!-- Update notifications (GitHub flavor only) -->
     <string name="update_notification_title">New version available</string>
     <string name="update_notification_message">GearDex %s is available. Tap to download the latest version.</string>
+
+    <!-- Routes & Live GPS -->
+    <string name="nav_routes">Routes</string>
+    <string name="routes_tab_saved">Saved</string>
+    <string name="routes_tab_explore">Explore</string>
+    <string name="routes_tab_mine">My routes</string>
+    <string name="routes_search_hint">Search routes or region</string>
+    <string name="routes_empty">No routes yet. Tap below to plot your first route.</string>
+    <string name="routes_plan_new">Plan Route</string>
+    <string name="routes_detail_title">Route Details</string>
+    <string name="routes_live_title">Live GPS</string>
+    <string name="routes_badge_offline">OFFLINE</string>
+    <string name="routes_server_offline">Routes server not configured yet — saved routes still work offline.</string>
+    <string name="routes_server_config">Configure</string>
+    <string name="routes_server_dialog_msg">Enter your PHP + MariaDB routes server URL (e.g. https://routes.yourdomain.com).</string>
+    <string name="routes_mode_road">Road</string>
+    <string name="routes_mode_offroad">Off-Road</string>
+    <string name="routes_my_location">My location</string>
+    <string name="routes_recenter">Re-center</string>
+    <string name="routes_undo">Undo</string>
+    <string name="routes_clear">Clear</string>
+    <string name="routes_planner_hint">Tap on the map to add Start, Via, and End points.</string>
+    <string name="routes_title_hint">Route title</string>
+    <string name="routes_save_share">Save &amp; Share</string>
+    <string name="routes_need_two_points">Add at least 2 points on the map.</string>
+    <string name="routes_saved_local">Route saved offline on your device.</string>
+    <string name="routes_start_live_gps">Start Live GPS</string>
+    <string name="routes_stop_live">Exit</string>
+    <string name="routes_share">Share</string>
+    <string name="routes_export_gpx">Export GPX</string>
+    <string name="routes_open_maps">Open in Google Maps</string>
+    <string name="routes_save_offline">Save Offline</string>
+    <string name="routes_remove_offline">Remove Offline Copy</string>
+    <string name="routes_speed_label">Speed</string>
+    <string name="routes_remaining_label">Remaining</string>
+    <string name="routes_off_route">Off route</string>
+    <string name="routes_share_live_toggle">Share live position</string>
+    <string name="routes_share_live_requires_login">Sign in to your routes server to share live location.</string>
+    <string name="routes_live_started">Live ride started (code: %s)</string>
+    <string name="routes_live_notif_title">GearDex Live Ride</string>
+    <string name="routes_live_notif_body">Sharing your live GPS position with the group.</string>
 </resources>

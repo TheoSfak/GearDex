@@ -510,4 +510,45 @@
     <!-- Update notifications (GitHub flavor only) -->
     <string name="update_notification_title">Nouvelle version disponible</string>
     <string name="update_notification_message">GearDex %s est disponible. Touchez pour télécharger la dernière version.</string>
+
+    <!-- Itinéraires & GPS en direct -->
+    <string name="nav_routes">Itinéraires</string>
+    <string name="routes_tab_saved">Enregistrés</string>
+    <string name="routes_tab_explore">Explorer</string>
+    <string name="routes_tab_mine">Mes trajets</string>
+    <string name="routes_search_hint">Rechercher un itinéraire ou une région</string>
+    <string name="routes_empty">Aucun itinéraire. Appuyez ci-dessous pour en tracer un.</string>
+    <string name="routes_plan_new">Tracer</string>
+    <string name="routes_detail_title">Détails de l’itinéraire</string>
+    <string name="routes_live_title">GPS en direct</string>
+    <string name="routes_badge_offline">HORS LIGNE</string>
+    <string name="routes_server_offline">Serveur d’itinéraires non configuré — les trajets enregistrés fonctionnent hors ligne.</string>
+    <string name="routes_server_config">Configurer</string>
+    <string name="routes_server_dialog_msg">Entrez l’URL de votre serveur PHP + MariaDB (ex. https://routes.yourdomain.com).</string>
+    <string name="routes_mode_road">Route</string>
+    <string name="routes_mode_offroad">Tout-terrain</string>
+    <string name="routes_my_location">Ma position</string>
+    <string name="routes_recenter">Recentrer</string>
+    <string name="routes_undo">Annuler</string>
+    <string name="routes_clear">Effacer</string>
+    <string name="routes_planner_hint">Touchez la carte pour ajouter départ, étapes et arrivée.</string>
+    <string name="routes_title_hint">Titre de l’itinéraire</string>
+    <string name="routes_save_share">Enregistrer &amp; Partager</string>
+    <string name="routes_need_two_points">Ajoutez au moins 2 points sur la carte.</string>
+    <string name="routes_saved_local">Itinéraire enregistré hors ligne.</string>
+    <string name="routes_start_live_gps">Démarrer GPS</string>
+    <string name="routes_stop_live">Quitter</string>
+    <string name="routes_share">Partager</string>
+    <string name="routes_export_gpx">Exporter GPX</string>
+    <string name="routes_open_maps">Ouvrir dans Google Maps</string>
+    <string name="routes_save_offline">Garder hors ligne</string>
+    <string name="routes_remove_offline">Supprimer hors ligne</string>
+    <string name="routes_speed_label">Vitesse</string>
+    <string name="routes_remaining_label">Restant</string>
+    <string name="routes_off_route">Hors itinéraire</string>
+    <string name="routes_share_live_toggle">Partager ma position</string>
+    <string name="routes_share_live_requires_login">Connectez-vous au serveur pour partager votre position en direct.</string>
+    <string name="routes_live_started">Sortie en direct lancée (code : %s)</string>
+    <string name="routes_live_notif_title">GearDex Live</string>
+    <string name="routes_live_notif_body">Partage de votre position GPS avec le groupe.</string>
 </resources>

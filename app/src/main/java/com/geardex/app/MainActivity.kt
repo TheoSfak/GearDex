@@ -1,7 +1,9 @@
 package com.geardex.app
 
 import android.Manifest
+import android.content.Intent
 import android.content.SharedPreferences
+import androidx.core.os.bundleOf
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -88,7 +90,8 @@ class MainActivity : AppCompatActivity() {
             R.id.garageFragment,
             R.id.logsFragment,
             R.id.gloveboxFragment,
-            R.id.parkingFragment
+            R.id.parkingFragment,
+            R.id.routesFragment
         )
         val appBarConfig = AppBarConfiguration(topLevelIds)
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfig)
@@ -107,6 +110,27 @@ class MainActivity : AppCompatActivity() {
         }
 
         requestNotificationPermissionIfNeeded()
+        handleRouteDeepLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleRouteDeepLink(intent)
+    }
+
+    private fun handleRouteDeepLink(intent: Intent?) {
+        val data = intent?.data ?: return
+        val code = when {
+            data.scheme == "geardex" && data.host == "routes" -> data.lastPathSegment
+            data.path?.startsWith("/r/") == true -> data.lastPathSegment
+            else -> null
+        }
+        if (!code.isNullOrBlank()) {
+            navController.navigate(
+                R.id.routeDetailFragment,
+                bundleOf("routeCode" to code)
+            )
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

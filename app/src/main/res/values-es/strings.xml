@@ -510,4 +510,45 @@
     <!-- Update notifications (GitHub flavor only) -->
     <string name="update_notification_title">Nueva versión disponible</string>
     <string name="update_notification_message">GearDex %s está disponible. Toca para descargar la última versión.</string>
+
+    <!-- Rutas y GPS en vivo -->
+    <string name="nav_routes">Rutas</string>
+    <string name="routes_tab_saved">Guardadas</string>
+    <string name="routes_tab_explore">Explorar</string>
+    <string name="routes_tab_mine">Mis rutas</string>
+    <string name="routes_search_hint">Buscar ruta o región</string>
+    <string name="routes_empty">Aún no hay rutas. Toca abajo para trazar la primera.</string>
+    <string name="routes_plan_new">Trazar ruta</string>
+    <string name="routes_detail_title">Detalles de la ruta</string>
+    <string name="routes_live_title">GPS en vivo</string>
+    <string name="routes_badge_offline">SIN CONEXIÓN</string>
+    <string name="routes_server_offline">Servidor de rutas sin configurar — las rutas guardadas funcionan sin conexión.</string>
+    <string name="routes_server_config">Configurar</string>
+    <string name="routes_server_dialog_msg">Introduce la URL de tu servidor PHP + MariaDB (ej. https://routes.yourdomain.com).</string>
+    <string name="routes_mode_road">Carretera</string>
+    <string name="routes_mode_offroad">Off-road</string>
+    <string name="routes_my_location">Mi ubicación</string>
+    <string name="routes_recenter">Centrar</string>
+    <string name="routes_undo">Deshacer</string>
+    <string name="routes_clear">Limpiar</string>
+    <string name="routes_planner_hint">Toca el mapa para añadir inicio, paradas y destino.</string>
+    <string name="routes_title_hint">Título de la ruta</string>
+    <string name="routes_save_share">Guardar y compartir</string>
+    <string name="routes_need_two_points">Añade al menos 2 puntos en el mapa.</string>
+    <string name="routes_saved_local">Ruta guardada sin conexión en el dispositivo.</string>
+    <string name="routes_start_live_gps">Iniciar GPS en vivo</string>
+    <string name="routes_stop_live">Salir</string>
+    <string name="routes_share">Compartir</string>
+    <string name="routes_export_gpx">Exportar GPX</string>
+    <string name="routes_open_maps">Abrir en Google Maps</string>
+    <string name="routes_save_offline">Guardar sin conexión</string>
+    <string name="routes_remove_offline">Quitar copia offline</string>
+    <string name="routes_speed_label">Velocidad</string>
+    <string name="routes_remaining_label">Restante</string>
+    <string name="routes_off_route">Fuera de ruta</string>
+    <string name="routes_share_live_toggle">Compartir ubicación en vivo</string>
+    <string name="routes_share_live_requires_login">Inicia sesión en el servidor para compartir tu ubicación en vivo.</string>
+    <string name="routes_live_started">Sesión en vivo iniciada (código: %s)</string>
+    <string name="routes_live_notif_title">GearDex en vivo</string>
+    <string name="routes_live_notif_body">Compartiendo tu ubicación GPS en vivo con el grupo.</string>
 </resources>

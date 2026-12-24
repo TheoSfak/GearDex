@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.room.Room
 import com.geardex.app.data.local.GearDexDatabase
+import com.geardex.app.data.local.dao.CachedRouteDao
 import com.geardex.app.data.local.dao.DriveSessionDao
 import com.geardex.app.data.local.dao.ExpenseDao
 import com.geardex.app.data.local.dao.FavoriteShopDao
@@ -73,4 +74,7 @@ object DatabaseModule {
 
     @Provides
     fun provideParkingSpotDao(db: GearDexDatabase): ParkingSpotDao = db.parkingSpotDao()
+
+    @Provides
+    fun provideCachedRouteDao(db: GearDexDatabase): CachedRouteDao = db.cachedRouteDao()
 }

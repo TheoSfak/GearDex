@@ -512,4 +512,45 @@
     <!-- Ειδοποιήσεις ενημέρωσης (μόνο για GitHub έκδοση) -->
     <string name="update_notification_title">Νέα έκδοση διαθέσιμη</string>
     <string name="update_notification_message">Το GearDex %s είναι διαθέσιμο. Πατήστε για λήψη της νέας έκδοσης.</string>
+
+    <!-- Διαδρομές & Live GPS -->
+    <string name="nav_routes">Διαδρομές</string>
+    <string name="routes_tab_saved">Αποθηκευμένες</string>
+    <string name="routes_tab_explore">Εξερεύνηση</string>
+    <string name="routes_tab_mine">Οι δικές μου</string>
+    <string name="routes_search_hint">Αναζήτηση διαδρομής ή περιοχής</string>
+    <string name="routes_empty">Δεν υπάρχουν διαδρομές ακόμα. Πατήστε παρακάτω για νέα χάραξη.</string>
+    <string name="routes_plan_new">Νέα Διαδρομή</string>
+    <string name="routes_detail_title">Λεπτομέρειες Διαδρομής</string>
+    <string name="routes_live_title">Live GPS</string>
+    <string name="routes_badge_offline">OFFLINE</string>
+    <string name="routes_server_offline">Ο διακομιστής διαδρομών δεν έχει ρυθμιστεί ακόμα — οι αποθηκευμένες λειτουργούν offline.</string>
+    <string name="routes_server_config">Ρύθμιση</string>
+    <string name="routes_server_dialog_msg">Εισάγετε τη διεύθυνση του διακομιστή PHP + MariaDB (π.χ. https://routes.yourdomain.com).</string>
+    <string name="routes_mode_road">Δρόμος</string>
+    <string name="routes_mode_offroad">Off-Road</string>
+    <string name="routes_my_location">Η θέση μου</string>
+    <string name="routes_recenter">Επαναφορά</string>
+    <string name="routes_undo">Αναίρεση</string>
+    <string name="routes_clear">Καθαρισμός</string>
+    <string name="routes_planner_hint">Πατήστε στον χάρτη για να βάλετε Αφετηρία, Σημεία και Τερματισμό.</string>
+    <string name="routes_title_hint">Τίτλος διαδρομής</string>
+    <string name="routes_save_share">Αποθήκευση &amp; Κοινοποίηση</string>
+    <string name="routes_need_two_points">Προσθέστε τουλάχιστον 2 σημεία στον χάρτη.</string>
+    <string name="routes_saved_local">Η διαδρομή αποθηκεύτηκε offline στη συσκευή.</string>
+    <string name="routes_start_live_gps">Έναρξη Live GPS</string>
+    <string name="routes_stop_live">Έξοδος</string>
+    <string name="routes_share">Κοινοποίηση</string>
+    <string name="routes_export_gpx">Εξαγωγή GPX</string>
+    <string name="routes_open_maps">Άνοιγμα στο Google Maps</string>
+    <string name="routes_save_offline">Αποθήκευση Offline</string>
+    <string name="routes_remove_offline">Διαγραφή Offline</string>
+    <string name="routes_speed_label">Ταχύτητα</string>
+    <string name="routes_remaining_label">Υπόλοιπο</string>
+    <string name="routes_off_route">Εκτός διαδρομής</string>
+    <string name="routes_share_live_toggle">Κοινοποίηση live θέσης</string>
+    <string name="routes_share_live_requires_login">Συνδεθείτε στον διακομιστή διαδρομών για live κοινοποίηση.</string>
+    <string name="routes_live_started">Ξεκίνησε live διαδρομή (κωδικός: %s)</string>
+    <string name="routes_live_notif_title">GearDex Live Διαδρομή</string>
+    <string name="routes_live_notif_body">Κοινοποίηση της ζωντανής θέσης GPS στην ομάδα.</string>
 </resources>

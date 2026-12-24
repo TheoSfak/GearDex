@@ -25,6 +25,13 @@ if (firebasePropertiesFile.exists()) {
     firebaseProperties.load(FileInputStream(firebasePropertiesFile))
 }
 
+// ── Routes API config (create routes.properties when live domain is ready) ──
+val routesPropertiesFile = rootProject.file("routes.properties")
+val routesProperties = Properties()
+if (routesPropertiesFile.exists()) {
+    routesProperties.load(FileInputStream(routesPropertiesFile))
+}
+
 android {
     namespace = "com.geardex.app"
     compileSdk = 36
@@ -54,6 +61,10 @@ android {
             "\"${firebaseProperties.getProperty("firebase.projectId", "")}\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID",
             "\"${firebaseProperties.getProperty("google.webClientId", "")}\"")
+        buildConfigField("String", "ROUTES_API_BASE_URL",
+            "\"${routesProperties.getProperty("routes.apiBaseUrl", "").trimEnd('/')}\"")
+        buildConfigField("String", "ROUTES_WEB_HOST",
+            "\"${routesProperties.getProperty("routes.webHost", "routes.geardex.app")}\"")
     }
 
     signingConfigs {
@@ -85,6 +96,8 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             isDebuggable = true
+            val debugRoutesUrl = routesProperties.getProperty("routes.debugApiBaseUrl", "http://10.0.2.2:8080").trimEnd('/')
+            buildConfigField("String", "ROUTES_API_BASE_URL", "\"$debugRoutesUrl\"")
         }
         release {
             isDebuggable = false
@@ -255,4 +268,9 @@ dependencies {
     // older releases call the Window.setStatusBarColor/setNavigationBarColor APIs that
     // Android 15 deprecated, which Play Console flags against the release.
     implementation(libs.play.services.base)
+
+    // Routes (OSM map, HTTP client, Fused Location)
+    implementation(libs.osmdroid)
+    implementation(libs.okhttp)
+    implementation(libs.play.services.location)
 }
